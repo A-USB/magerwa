@@ -84,10 +84,23 @@ require_once ROOT . '/includes/header.php';
                                 <td class="small fw-semibold"><?= number_format((float)$v['price'], 0) ?></td>
                                 <td class="small text-muted"><?= date('d M Y', strtotime($v['created_at'])) ?></td>
                                 <td class="pe-4 text-center">
-                                    <a href="<?= BASE ?>/linkage/create.php?vehicle_id=<?= $v['id'] ?>"
-                                       class="btn btn-sm btn-outline-success" title="Register this vehicle">
-                                        <i class="fas fa-link"></i>
-                                    </a>
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="Vehicle actions">
+                                        <a href="<?= BASE ?>/linkage/create.php?vehicle_id=<?= $v['id'] ?>"
+                                           class="btn btn-outline-success" title="Register this vehicle">
+                                            <i class="fas fa-link"></i>
+                                        </a>
+                                        <a href="<?= BASE ?>/vehicles/edit.php?id=<?= $v['id'] ?>"
+                                           class="btn btn-outline-primary" title="Edit vehicle">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
+                                        <form method="POST" action="<?= BASE ?>/vehicles/delete.php" class="d-inline"
+                                              onsubmit="return confirm('Delete this vehicle? Linked registrations will also be removed.');">
+                                            <input type="hidden" name="id" value="<?= $v['id'] ?>">
+                                            <button type="submit" class="btn btn-outline-danger" title="Delete vehicle">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

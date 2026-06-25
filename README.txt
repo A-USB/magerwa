@@ -41,8 +41,14 @@ POST  /api/auth/signup.php       Register admin
 POST  /api/auth/login.php        Login
 GET   /api/clients/index.php     List clients
 POST  /api/clients/index.php     Create client
+PUT   /api/clients/index.php     Update client (send id)
+PATCH /api/clients/index.php     Update client (send id)
+DELETE /api/clients/index.php    Delete client (send id)
 GET   /api/vehicles/index.php    List vehicles
 POST  /api/vehicles/index.php    Add vehicle
+PUT   /api/vehicles/index.php    Update vehicle (send id)
+PATCH /api/vehicles/index.php    Update vehicle (send id)
+DELETE /api/vehicles/index.php   Delete vehicle (send id)
 GET   /api/linkage/index.php     List registrations
 POST  /api/linkage/index.php     Link vehicle to client
 
